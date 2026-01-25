@@ -1,4 +1,4 @@
-const RESEND_ENDPOINT = "https://api.ap-northeast-1.resend.com";
+const RESEND_ENDPOINT = "https://api.resend.com";
 const TO_EMAIL = "kakaonut0604@gmail.com";
 const FROM_EMAIL = "contact@tinkertanker.com";
 
@@ -82,6 +82,7 @@ exports.handler = async (event) => {
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
+        "Resend-Region": "ap-northeast-1",
       },
       body: JSON.stringify(emailPayload),
     });
