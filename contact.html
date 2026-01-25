@@ -66,8 +66,14 @@
     const params = new URLSearchParams(window.location.search);
     if (params.get("sent") === "1") {
       statusEl.textContent = "Thanks for the message! I'll get back to you soon.";
-    } else if (params.get("error") === "1") {
-      statusEl.textContent = "Something went wrong. Please try again or email me directly.";
+    } else if (params.get("error") === "missing") {
+      statusEl.textContent = "Please fill out all required fields.";
+    } else if (params.get("error") === "env") {
+      statusEl.textContent = "Server is missing the email API key.";
+    } else if (params.get("error") === "resend") {
+      statusEl.textContent = "Email service rejected the request. Please try again.";
+    } else if (params.get("error") === "exception") {
+      statusEl.textContent = "Unexpected server error. Please try again.";
     }
   </script>
 </body>

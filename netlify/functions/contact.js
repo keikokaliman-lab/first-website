@@ -41,17 +41,19 @@ exports.handler = async (event) => {
   const { name, email, subject, message } = parseBody(event);
 
   if (!name || !email || !message) {
+    console.error("Missing required fields", { name: !!name, email: !!email, message: !!message });
     return {
       statusCode: 303,
-      headers: { Location: "/contact.html?error=1" },
+      headers: { Location: "/contact.html?error=missing" },
     };
   }
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
+    console.error("Missing RESEND_API_KEY env var");
     return {
       statusCode: 303,
-      headers: { Location: "/contact.html?error=1" },
+      headers: { Location: "/contact.html?error=env" },
     };
   }
 
@@ -85,9 +87,11 @@ exports.handler = async (event) => {
     });
 
     if (!response.ok) {
+      const errorText = await response.text();
+      console.error("Resend API error", response.status, errorText);
       return {
         statusCode: 303,
-        headers: { Location: "/contact.html?error=1" },
+        headers: { Location: "/contact.html?error=resend" },
       };
     }
 
@@ -96,9 +100,10 @@ exports.handler = async (event) => {
       headers: { Location: "/contact.html?sent=1" },
     };
   } catch (error) {
+    console.error("Unhandled error", error);
     return {
       statusCode: 303,
-      headers: { Location: "/contact.html?error=1" },
+      headers: { Location: "/contact.html?error=exception" },
     };
   }
 };
