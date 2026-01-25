@@ -27,7 +27,8 @@
       <h1>Contact me</h1>
       <p class="lead">Have a question or opportunity? Send a message and I will reply as soon as I can.</p>
       <div class="card">
-        <form class="contact-form" action="#" method="post">
+        <p class="form-status" role="status" aria-live="polite"></p>
+        <form class="contact-form" action="/.netlify/functions/contact" method="post">
           <div class="form-grid">
             <label class="form-field">
               Full name
@@ -60,5 +61,14 @@
       <span>Last updated 2024</span>
     </footer>
   </div>
+  <script>
+    const statusEl = document.querySelector(".form-status");
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("sent") === "1") {
+      statusEl.textContent = "Thanks for the message! I'll get back to you soon.";
+    } else if (params.get("error") === "1") {
+      statusEl.textContent = "Something went wrong. Please try again or email me directly.";
+    }
+  </script>
 </body>
 </html>
